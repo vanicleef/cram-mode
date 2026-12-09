@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cram Mode - Exam Reviewer</title>
+  <meta name="description" content="A fun, comprehensive reviewer for Oracle II DBMS, EAPP, PE, Oracle III MySQL, and Oracle IV PHP: notes, key terms, and quiz questions with instant feedback.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f1f1ea">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span>CRAM<span class="brand-accent">MODE</span></span>
+      </a>
+      <div class="topbar-right">
+        <div class="xp-block">
+          <span id="levelChip" class="level-chip">LVL 1</span>
+          <div class="xp-track" aria-hidden="true"><span id="xpFill"></span></div>
+          <span id="xpChip" class="xp-chip">0 XP</span>
+        </div>
+        <button id="soundBtn" class="ghost-btn" type="button" data-action="sound">SOUND ON</button>
+        <button id="themeBtn" class="ghost-btn" type="button" data-action="theme" aria-label="Toggle color theme">LIGHT</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript>
+      <div class="noscript">
+        <h1>Cram Mode needs JavaScript</h1>
+        <p>This reviewer runs entirely in your browser. Enable JavaScript and reload the page.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>Built from your class materials: Oracle II, Oracle III, Oracle IV, EAPP, and PE.</p>
+      <p class="mono-label">Keys 1-4 answer &middot; Enter next &middot; <button class="link-btn" type="button" data-action="reset">reset progress</button></p>
+    </div>
+  </footer>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
