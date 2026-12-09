@@ -13,13 +13,6 @@
 @font-face {
   font-family: "Space Grotesk";
   font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("../fonts/SpaceGrotesk-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
   font-weight: 600;
   font-display: swap;
   src: url("../fonts/SpaceGrotesk-600.woff2") format("woff2");
@@ -523,16 +516,13 @@ html {
   margin: 0;
   padding: 4px 4px 18px;
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
 }
 
 .rail-item {
-  flex: 0 0 auto;
-  scroll-snap-align: start;
-  min-width: 196px;
+  flex: 1 1 160px;
+  min-width: 0;
   border: 2px solid var(--line);
   border-left: 7px solid var(--subj, var(--line));
   border-radius: 14px;
@@ -558,7 +548,7 @@ html {
   border-style: dashed;
   border-left-style: dashed;
   border-left-width: 2px;
-  min-width: 150px;
+  flex: 0 1 120px;
   background: transparent;
   box-shadow: none;
 }
@@ -1618,23 +1608,6 @@ html {
 
   .term-deck {
     max-height: 320px;
-  }
-}
-
-@media (min-width: 900px) {
-  .rail {
-    flex-wrap: wrap;
-    overflow: visible;
-    padding-bottom: 4px;
-  }
-
-  .rail-item {
-    flex: 1 1 120px;
-    min-width: 0;
-  }
-
-  .rail-item.is-break {
-    flex: 0 1 110px;
   }
 }
 

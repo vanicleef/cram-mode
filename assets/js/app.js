@@ -139,8 +139,7 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "dark" ? "#101115" : "#f1f1ea");
     if (themeBtn) {
-      themeBtn.textContent = theme === "dark" ? "DARK" : "LIGHT";
-      themeBtn.setAttribute("aria-label", theme === "dark" ? "Dark theme: switch to light" : "Light theme: switch to dark");
+      themeBtn.textContent = theme === "dark" ? "GO LIGHT" : "GO DARK";
     }
   }
 
