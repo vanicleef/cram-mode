@@ -2,6 +2,8 @@
 
 A fun, comprehensive exam reviewer for five subjects, built as a single static website with no dependencies.
 
+**Live site:** https://vanicleef.github.io/cram-mode/
+
 **Subjects:** Oracle II (Database Management Systems), EAPP (Outlining / Critical Writing / Concept Paper), PE (Camping / Outdoor Recreational Skills), Oracle III (Introduction to MySQL), Oracle IV (PHP Programming).
 
 ## Open it
