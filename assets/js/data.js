@@ -901,6 +901,18 @@ window.REVIEW_DATA = {
           ]
         },
         {
+          title: "What to bring",
+          kicker: "Camping packing list",
+          bullets: [
+            "Sleeping: Tent + Footprint, Sleeping Bag + Pad, Pillow.",
+            "Living: Tables + Chairs, Hammock + Straps, Toiletries, Towel, Laundry Bag, Sun/Bug Shelter.",
+            "Storage + organization: Gear Line + Carabiners, Storage Boxes, Cargo Box/Bag.",
+            "Cooking: Cooler, Camping Stove/Grill, Fuel, Lighter, Cookware, Dishes + Cutlery, Coffee Pot, Camp Sink, Water, Insulated Drinkware, Snacks, Planned Meals, Trash Bags.",
+            "Surviving: Headlamps + Lanterns, Knife or Multi-tool, Axe/Hatchet, First Aid Kit, Sun protection, Bug protection.",
+            "Entertaining: Playing Cards, Frisbee, Board Games, Book(s), Day Pack, Bike(s), Fishing Gear, Kayak/Canoe."
+          ]
+        },
+        {
           title: "Outdoor Recreational Activity Skills",
           kicker: "Survival skills",
           bullets: [
@@ -914,17 +926,6 @@ window.REVIEW_DATA = {
             "Hiking and trekking: immersing yourself in the nature and culture of an area, building appreciation for nature, calmness, and joy.",
             "The skills overlap on purpose: a lost hiker may need navigation to find the trail and first aid to treat a blister or sprain.",
             "They build more than survival: the lesson credits them with physical health, teamwork, discipline, and environmental awareness."
-          ]
-        },
-        {
-          title: "Presentation criteria",
-          kicker: "Camping PPT rubric",
-          bullets: [
-            "Information (15 pts): provides abundant facts and information about the topic.",
-            "Realism (10 pts): the portrayal and characterization show a high level of realism.",
-            "Presentation (15 pts): shows confidence and uses body language appropriately.",
-            "Voice (10 pts): speaks loudly and clearly.",
-            "Total: 50 points."
           ]
         }
       ],
