@@ -288,10 +288,145 @@
   }
 
   function recordAnswer(q, correct) {
+    if (q.generated) return; // generated questions are ephemeral; keep storage small
     var rec = store.answered[q.id] || { right: 0, wrong: 0 };
     if (correct) rec.right++; else rec.wrong++;
     store.answered[q.id] = rec;
     saveStore();
+  }
+
+  /* ---------------- Smart Study (freshly generated questions) ---------------- */
+
+  var SMART_SUBJECTS = { eapp: true, pe: true };
+  var SMART_BATCH = 12;
+  var genCounter = 0;
+
+  function genId() {
+    genCounter++;
+    return "gen-" + Date.now().toString(36) + "-" + genCounter;
+  }
+
+  function pickOne(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function isSmartSubject(subject) {
+    return !!(subject && SMART_SUBJECTS[subject.id]);
+  }
+
+  function packingCategories(subject) {
+    var note = null;
+    subject.notes.forEach(function (n) { if (n.title === "What to bring") note = n; });
+    if (!note) return [];
+    var cats = [];
+    note.bullets.forEach(function (b) {
+      var m = b.match(/^([^:]+):\s*(.+)$/);
+      if (!m) return;
+      cats.push({
+        name: m[1].trim(),
+        items: m[2].replace(/\.$/, "").split(", ").map(function (s) { return s.trim(); }).filter(Boolean)
+      });
+    });
+    return cats;
+  }
+
+  function makeTermQuestion(subject) {
+    var terms = subject.terms;
+    var t = pickOne(terms);
+    var others = shuffle(terms.filter(function (x) { return x.term !== t.term && x.def !== t.def; })).slice(0, 3);
+    if (others.length < 3) return null;
+    var options = shuffle([t.def].concat(others.map(function (o) { return o.def; })));
+    return {
+      id: genId(), generated: true, topic: "Smart Study - key terms",
+      q: 'What does "' + t.term + '" mean?',
+      options: options,
+      answer: options.indexOf(t.def),
+      explain: t.term + ": " + t.def
+    };
+  }
+
+  function makeDefinitionQuestion(subject) {
+    var terms = subject.terms;
+    var t = pickOne(terms);
+    var others = shuffle(terms.filter(function (x) { return x.term !== t.term; })).slice(0, 3);
+    if (others.length < 3) return null;
+    var options = shuffle([t.term].concat(others.map(function (o) { return o.term; })));
+    return {
+      id: genId(), generated: true, topic: "Smart Study - key terms",
+      q: "Which term matches this description? \"" + t.def + "\"",
+      options: options,
+      answer: options.indexOf(t.term),
+      explain: t.term + ": " + t.def
+    };
+  }
+
+  function makePackingQuestion(subject) {
+    var cats = packingCategories(subject);
+    if (cats.length < 4) return null;
+    var target = pickOne(cats);
+    var item = pickOne(target.items);
+    var otherCats = cats.filter(function (c) { return c.name !== target.name; });
+    var kind = Math.random();
+
+    if (kind < 0.4) {
+      var names = shuffle([target.name].concat(shuffle(otherCats).slice(0, 3).map(function (c) { return c.name; })));
+      return {
+        id: genId(), generated: true, topic: "Smart Study - packing list",
+        q: 'Which packing category does "' + item + '" belong to?',
+        options: names,
+        answer: names.indexOf(target.name),
+        explain: item + " is in the " + target.name + " list."
+      };
+    }
+
+    if (kind < 0.7) {
+      var pool = [];
+      otherCats.forEach(function (c) { c.items.forEach(function (i) { pool.push(i); }); });
+      var opts = shuffle([item].concat(shuffle(pool).slice(0, 3)));
+      return {
+        id: genId(), generated: true, topic: "Smart Study - packing list",
+        q: 'Which of these belongs in the "' + target.name + '" packing list?',
+        options: opts,
+        answer: opts.indexOf(item),
+        explain: item + " is in the " + target.name + " list."
+      };
+    }
+
+    var outsiders = [];
+    otherCats.forEach(function (c) { c.items.forEach(function (i) { outsiders.push({ item: i, cat: c.name }); }); });
+    var outsider = pickOne(outsiders);
+    var insiders = shuffle(target.items).slice(0, 3);
+    var all = shuffle(insiders.concat([outsider.item]));
+    return {
+      id: genId(), generated: true, topic: "Smart Study - packing list",
+      q: 'Which of these is NOT part of the "' + target.name + '" list?',
+      options: all,
+      answer: all.indexOf(outsider.item),
+      explain: outsider.item + " belongs to " + outsider.cat + "; the other options are all in " + target.name + "."
+    };
+  }
+
+  function generateQuestions(subject, count) {
+    var makers = [];
+    if (subject.terms && subject.terms.length >= 4) makers.push(makeTermQuestion, makeDefinitionQuestion);
+    if (subject.id === "pe") makers.push(makePackingQuestion);
+    if (!makers.length) return [];
+    var out = [];
+    var seen = {};
+    var guard = 0;
+    while (out.length < count && guard < count * 25) {
+      guard++;
+      var q = pickOne(makers)(subject);
+      if (!q || seen[q.q]) continue;
+      seen[q.q] = true;
+      out.push(q);
+    }
+    return out;
+  }
+
+  function practiceSet(subject) {
+    var extra = isSmartSubject(subject) ? generateQuestions(subject, SMART_BATCH) : [];
+    return { questions: shuffle(subject.questions.concat(extra)), smart: extra.length > 0 };
   }
 
   /* ---------------- header ---------------- */
@@ -572,19 +707,25 @@
     document.title = "Practice " + subject.name + " - Cram Mode";
     var best = store.best[subject.id];
     var missed = missedQuestions(subject);
+    var smart = isSmartSubject(subject);
+    var roundSize = subject.questions.length + (smart ? SMART_BATCH : 0);
     main.innerHTML =
       subjectHeader(subject, "practice") +
       '<section class="intro-card" style="--subj:' + subject.color + '">' +
         '<p class="mono-label accent">Practice round</p>' +
         "<h2>" + esc(subject.name) + " drill</h2>" +
-        "<p>All " + subject.questions.length + " questions in random order. Answer, get instant feedback, read the why, move on.</p>" +
+        "<p>" + (smart
+          ? "All " + subject.questions.length + " bank questions plus " + SMART_BATCH + " freshly generated ones, in random order. Answer, get instant feedback, read the why, move on."
+          : "All " + subject.questions.length + " questions in random order. Answer, get instant feedback, read the why, move on.") + "</p>" +
+        (smart ? '<p class="mono-label">Smart Study &middot; new generated questions every round</p>' : "") +
         '<div class="intro-stats">' +
           '<div class="mini-stat"><strong>' + (best ? best.pct + "%" : "-") + "</strong><span>Best score</span></div>" +
           '<div class="mini-stat"><strong>' + subjectProgress(subject).mastered + "/" + subject.questions.length + "</strong><span>Mastered</span></div>" +
           '<div class="mini-stat"><strong>' + missed.length + "</strong><span>Missed before</span></div>" +
+          (smart ? '<div class="mini-stat"><strong>+' + SMART_BATCH + "</strong><span>Fresh each round</span></div>" : "") +
         "</div>" +
         '<div class="intro-actions">' +
-          '<button class="btn btn-primary" data-action="start-practice" data-subject="' + subject.id + '">Start practice</button>' +
+          '<button class="btn btn-primary" data-action="start-practice" data-subject="' + subject.id + '">Start practice (' + roundSize + ")</button>" +
           (missed.length ? '<button class="btn" data-action="start-missed" data-subject="' + subject.id + '">Drill my ' + missed.length + " misses</button>" : "") +
         "</div>" +
       "</section>";
@@ -618,10 +759,13 @@
 
   /* ---------------- quiz ---------------- */
 
-  function startSession(mode, subjectId, questions) {
+  function startSession(mode, subjectId, questions, opts) {
+    opts = opts || {};
     session = {
       mode: mode,
       subjectId: subjectId,
+      smart: !!opts.smart,
+      coversBank: !!opts.coversBank,
       active: true,
       finished: false,
       questions: questions,
@@ -704,7 +848,7 @@
       }
     } else {
       var subject = byId[session.subjectId];
-      var wholeSubject = subject && session.questions.length === subject.questions.length;
+      var wholeSubject = subject && session.coversBank;
       var prev = store.best[session.subjectId];
       if (wholeSubject && (!prev || pct > prev.pct)) {
         store.best[session.subjectId] = { pct: pct, right: right, total: total, date: Date.now() };
@@ -852,7 +996,10 @@
 
     if (action === "start-practice") {
       var subject = byId[el.getAttribute("data-subject")];
-      if (subject) startSession("practice", subject.id, shuffle(subject.questions));
+      if (subject) {
+        var set = practiceSet(subject);
+        startSession("practice", subject.id, set.questions, { smart: set.smart, coversBank: true });
+      }
     } else if (action === "start-missed") {
       var subj = byId[el.getAttribute("data-subject")];
       var missed = subj ? missedQuestions(subj) : [];
@@ -865,8 +1012,17 @@
       nextQuestion();
     } else if (action === "retry") {
       if (!session) return;
-      if (session.mode === "boss") startBoss();
-      else startSession("practice", session.subjectId, shuffle(session.questions));
+      if (session.mode === "boss") {
+        startBoss();
+      } else if (session.smart) {
+        var again = byId[session.subjectId];
+        if (again) {
+          var fresh = practiceSet(again);
+          startSession("practice", again.id, fresh.questions, { smart: fresh.smart, coversBank: true });
+        }
+      } else {
+        startSession("practice", session.subjectId, shuffle(session.questions), { coversBank: session.coversBank });
+      }
     } else if (action === "exit") {
       if (window.confirm("Quit this round? Answered questions stay saved, but this round's score will be lost.")) {
         session = null;

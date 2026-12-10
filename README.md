@@ -14,6 +14,7 @@ Double-click `index.html` (or open it in any modern browser). It works offline f
 
 - **Learn tab per subject** - condensed notes from the class materials plus a flip-card deck of key terms.
 - **Practice tab per subject** - all questions in random order with instant feedback and an explanation after every answer.
+- **Smart Study (EAPP & PE)** - every practice round also generates 12 brand-new questions from the key terms and the PE packing list, so there is always something fresh to answer.
 - **Missed-question drill** - after a round, practice only the questions you got wrong before.
 - **Final boss** - 50 random questions mixed across all five subjects, double XP, with a rank at the end.
 - **Progress that sticks** - XP, levels, best scores and mastered questions are saved in your browser (`localStorage`), so closing the tab doesn't lose anything.
