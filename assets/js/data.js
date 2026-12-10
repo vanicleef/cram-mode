@@ -885,9 +885,17 @@ window.REVIEW_DATA = {
           title: "Before, During, After",
           kicker: "Camping checklist",
           bullets: [
-            "Before: look for a suitable campsite, make a checklist of what to bring, practice creating fire and pitching a tent, and be ready for the unexpected.",
-            "During: stay away from wild animals and be wary of poisonous plants, be careful with fire, adapt and extend yourself, and enjoy the experience.",
-            "After: make an inventory, leave nothing but footprints, and revisit your list.",
+            "Before - Look for a suitable campsite.",
+            "Before - Make a checklist of what to bring.",
+            "Before - Practice creating fire and pitching a tent.",
+            "Before - Be ready for the unexpected.",
+            "During - Stay away from wild animals and be wary of poisonous plants.",
+            "During - Be careful with fire.",
+            "During - Adapt and extend yourself.",
+            "During - Enjoy the experience.",
+            "After - Make an inventory.",
+            "After - Leave nothing but footprints.",
+            "After - Revisit your list.",
             "The checklist is a cycle, not a one-time list: what you learn on this trip should improve the next one.",
             "\"Leave nothing but footprints\" is the leave-no-trace habit: take nothing away and leave no waste or damage behind."
           ]
@@ -906,6 +914,17 @@ window.REVIEW_DATA = {
             "Hiking and trekking: immersing yourself in the nature and culture of an area, building appreciation for nature, calmness, and joy.",
             "The skills overlap on purpose: a lost hiker may need navigation to find the trail and first aid to treat a blister or sprain.",
             "They build more than survival: the lesson credits them with physical health, teamwork, discipline, and environmental awareness."
+          ]
+        },
+        {
+          title: "Presentation criteria",
+          kicker: "Camping PPT rubric",
+          bullets: [
+            "Information (15 pts): provides abundant facts and information about the topic.",
+            "Realism (10 pts): the portrayal and characterization show a high level of realism.",
+            "Presentation (15 pts): shows confidence and uses body language appropriately.",
+            "Voice (10 pts): speaks loudly and clearly.",
+            "Total: 50 points."
           ]
         }
       ],
