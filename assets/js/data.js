@@ -121,7 +121,9 @@ window.REVIEW_DATA = {
             "Relationships are diamond-shaped boxes with the name inside. Participating entities are connected to them by lines.",
             "A relationship where two entities participate is a binary relationship.",
             "Cardinality is the number of instances of an entity from a relation that can be associated with the relation: 1:1, 1:N, N:1, M:N.",
-            "Total participation (each entity is involved) is drawn with double lines; partial participation uses single lines."
+            "Total participation (each entity is involved) is drawn with double lines; partial participation uses single lines.",
+            "Cardinality in plain words: 1:1 one student has one student ID; 1:N one teacher handles many classes; N:1 many employees belong to one department; M:N many students join many courses.",
+            "Read an ER diagram outside-in: rectangles are entities, ellipses are attributes, diamonds are relationships, and the lines from a diamond tell you which entities participate."
           ]
         }
       ],
@@ -519,7 +521,10 @@ window.REVIEW_DATA = {
             "Outlining is the process of organizing ideas into a structured framework using main points.",
             "It follows the writing process: pre-writing (generating ideas and formats), writing (the first rough draft), and post-writing (revising, rewriting, editing, publishing).",
             "Outlines come in three classifications: topic outline, sentence outline, and paragraph outline.",
-            "A table of contents is the structure of the paper; an outline is another form of summary."
+            "A table of contents is the structure of the paper; an outline is another form of summary.",
+            "An outline arranges ideas from general to specific: main points, then subpoints, then supporting details, usually with indentation and a numbering system.",
+            "Writers outline before drafting to test whether the ideas actually support the thesis, and to spot gaps before committing to full paragraphs.",
+            "The more detail an outline has, the closer it is to a draft: topic outline (phrases) -> sentence outline (complete sentences) -> paragraph outline (summarized paragraphs)."
           ]
         },
         {
@@ -530,7 +535,11 @@ window.REVIEW_DATA = {
             "It is challenging and risky because it deals with claims and counterclaims that must be analyzed and evaluated.",
             "The process: examine your reflect (decode the theme, gather features and first impressions), research the subject (credible experts, detailed notes), develop your argument and introduce counterarguments, use reliable and relevant evidence.",
             "Then: write an outline (introduction, supporting paragraphs, antitheses or counterarguments, conclusion), draft the essay (academic style, language tools as signposts), edit and proofread, and cite your references (APA style is suggested).",
-            "Evidence is judged on reliability, relevance, and usefulness in the analysis."
+            "Evidence is judged on reliability, relevance, and usefulness in the analysis.",
+            "\"Critical\" does not mean negative: it means judging a text's claims, evidence, and reasoning carefully before agreeing or disagreeing.",
+            "A claim is a statement the writer asks you to accept; a counterclaim challenges it. The essay must answer the counterclaim, not ignore it.",
+            "The eight steps in order: examine the material, research the subject, develop the argument and counterarguments, use reliable evidence, write the outline, draft, edit and proofread, then cite references.",
+            "The outline's four parts map to the essay: the introduction states the position, the supporting paragraphs defend it, the antitheses answers the other side, and the conclusion resolves it."
           ]
         },
         {
@@ -541,7 +550,10 @@ window.REVIEW_DATA = {
             "Term: the word to be defined. Equating verb: \"is\". Genus: the class (not too general) the term belongs to. Differentia: the specific attributes that distinguish it from other members of the class.",
             "Other ways to elucidate: by synonym; by origin or semantic history (how meanings evolve over time); by illustration (examples, diagrams, visual aids); by function (the role something serves in a system).",
             "More ways: by analysis (whole into parts, process into steps, system into levels); by likeness or similarity (degree of resemblance between entities); by analogy or metaphor (compare a complex idea to a familiar one).",
-            "Finally: by contrast (the opposite characteristic of the concept compared to another concept) and by negation (describing what it is not)."
+            "Finally: by contrast (the opposite characteristic of the concept compared to another concept) and by negation (describing what it is not).",
+            "A concept paper explains one idea before a longer paper is written: what it is, what it does, and why it matters.",
+            "Worked example of formal syntax: \"A thermometer is an instrument that measures temperature\" - term (thermometer) + equating verb (is) + genus (instrument) + differentia (that measures temperature).",
+            "Choose the method that fits the idea: analogy when the audience needs a familiar bridge, contrast or negation when the concept is best understood against what it is not, and illustration when a diagram says it faster."
           ]
         }
       ],
@@ -864,7 +876,9 @@ window.REVIEW_DATA = {
             "Camping is an outdoor activity that involves staying the night (or more than one night) in a protective shelter out in nature.",
             "It is a way of getting away from the hassle of urban life and spending limited time in a more natural environment.",
             "Participants are called campers. They may use tents, caravans, or primitive shelters made of wood and leaves.",
-            "Two variations: survival camping (campers set off and rely completely on resources found in nature) and recreational camping (campers bring their own electricity, heat, and equipment to spend nights comfortably)."
+            "Two variations: survival camping (campers set off and rely completely on resources found in nature) and recreational camping (campers bring their own electricity, heat, and equipment to spend nights comfortably).",
+            "Camping can last one night or several, and the shelter is temporary: you carry it in, use it, and leave the site as you found it.",
+            "The real difference between the two variations is self-reliance: survival campers use only what nature provides, while recreational campers trade self-reliance for comfort."
           ]
         },
         {
@@ -873,7 +887,9 @@ window.REVIEW_DATA = {
           bullets: [
             "Before: look for a suitable campsite, make a checklist of what to bring, practice creating fire and pitching a tent, and be ready for the unexpected.",
             "During: stay away from wild animals and be wary of poisonous plants, be careful with fire, adapt and extend yourself, and enjoy the experience.",
-            "After: make an inventory, leave nothing but footprints, and revisit your list."
+            "After: make an inventory, leave nothing but footprints, and revisit your list.",
+            "The checklist is a cycle, not a one-time list: what you learn on this trip should improve the next one.",
+            "\"Leave nothing but footprints\" is the leave-no-trace habit: take nothing away and leave no waste or damage behind."
           ]
         },
         {
@@ -887,7 +903,9 @@ window.REVIEW_DATA = {
             "First aid: treating trauma and bleeding, recognizing hypothermia and hyperthermia, and handling insect or animal bites.",
             "Knot tying: mastering knots such as the bowline, taut-line hitch, and figure-eight for shelters, hanging food bags, and utility.",
             "Mountaineering: ascending mountains, combining hiking, climbing, and sometimes skiing or snowboarding depending on terrain and season.",
-            "Hiking and trekking: immersing yourself in the nature and culture of an area, building appreciation for nature, calmness, and joy."
+            "Hiking and trekking: immersing yourself in the nature and culture of an area, building appreciation for nature, calmness, and joy.",
+            "The skills overlap on purpose: a lost hiker may need navigation to find the trail and first aid to treat a blister or sprain.",
+            "They build more than survival: the lesson credits them with physical health, teamwork, discipline, and environmental awareness."
           ]
         }
       ],
@@ -1211,7 +1229,10 @@ window.REVIEW_DATA = {
             "MySQL/MariaDB is the relational database management system (RDBMS) in XAMPP: it stores, organizes, and retrieves application data.",
             "MySQL listens on port 3306 by default. If that port is taken, change it in my.ini (for example to 3307).",
             "phpMyAdmin is the graphical web app in XAMPP for managing databases, running queries, and exporting data.",
-            "Connect from the command line with: mysql -u root -p. On a fresh XAMPP install, root has a blank password."
+            "Connect from the command line with: mysql -u root -p. On a fresh XAMPP install, root has a blank password.",
+            "XAMPP bundles four pieces: Apache (the web server), MariaDB (the database server), PHP (the language), and phpMyAdmin (the browser-based database tool).",
+            "The web app and the database are separate servers: Apache serves the PHP pages, and PHP connects to MariaDB on port 3306 to read and write data.",
+            "A blank root password is fine on your own laptop, but it must be changed before the database is reachable by anyone else."
           ]
         },
         {
@@ -1220,7 +1241,9 @@ window.REVIEW_DATA = {
           bullets: [
             "DDL (Data Definition Language): CREATE, ALTER, DROP, TRUNCATE, RENAME - they define or change structures.",
             "DML (Data Manipulation Language): INSERT, UPDATE, DELETE - they change rows.",
-            "DQL: SELECT (queries). DCL: GRANT and REVOKE (permissions). TCL: COMMIT and ROLLBACK (transactions)."
+            "DQL: SELECT (queries). DCL: GRANT and REVOKE (permissions). TCL: COMMIT and ROLLBACK (transactions).",
+            "The families describe the intent of a statement: DDL changes the schema, DML changes rows, DQL reads rows, DCL controls who may do what, and TCL decides whether changes are kept or undone.",
+            "One session mixes them: CREATE TABLE (DDL), INSERT (DML), SELECT (DQL), then COMMIT (TCL)."
           ]
         },
         {
@@ -1232,7 +1255,10 @@ window.REVIEW_DATA = {
             "If you run a statement with no database selected, MariaDB returns ERROR 1046: No database selected.",
             "Useful types: INT, VARCHAR(n), DECIMAL(p,s) for exact money values, DATE, TEXT. DECIMAL(7,2) holds up to 99,999.99 without floating-point rounding errors.",
             "Column rules: NOT NULL, DEFAULT, AUTO_INCREMENT, PRIMARY KEY, FOREIGN KEY.",
-            "ALTER TABLE can ADD COLUMN ... AFTER col, DROP COLUMN, MODIFY COLUMN (type/constraints, same name), or CHANGE COLUMN (old and new name). RENAME TABLE old TO new;"
+            "ALTER TABLE can ADD COLUMN ... AFTER col, DROP COLUMN, MODIFY COLUMN (type/constraints, same name), or CHANGE COLUMN (old and new name). RENAME TABLE old TO new;",
+            "CREATE DATABASE makes the container; CREATE TABLE makes the structure (columns with types and rules) inside it; the rows are the actual data.",
+            "VARCHAR(n) stores up to n characters, INT whole numbers, DECIMAL(p,s) exact numbers with p digits total and s after the decimal point, DATE a calendar date, TEXT long text.",
+            "Primary keys identify rows, foreign keys point at rows in another table, and indexes make lookups fast - the three ideas behind relationships in an RDBMS."
           ]
         },
         {
@@ -1244,7 +1270,9 @@ window.REVIEW_DATA = {
             "UPDATE t SET col = col + 2000 WHERE dept = 'IT'; - without WHERE, every row is updated.",
             "DELETE FROM t WHERE ...; removes rows. TRUNCATE TABLE t; empties it fast by deallocating pages instead of logging each row. DROP TABLE removes the structure too.",
             "LIKE uses wildcards: % (any string) and _ (one character). Example: WHERE item_name LIKE 'C%'.",
-            "AND binds tighter than OR: a OR b AND c is a OR (b AND c). ORDER BY created_at DESC LIMIT 5 gets the newest five."
+            "AND binds tighter than OR: a OR b AND c is a OR (b AND c). ORDER BY created_at DESC LIMIT 5 gets the newest five.",
+            "SQL keywords are usually written in uppercase for readability, but MariaDB does not require it; table and column names follow the operating system's case rules.",
+            "Read a query in the order it runs: FROM and WHERE pick rows, ORDER BY sorts them, LIMIT cuts the list, and only then does SELECT choose the columns."
           ]
         }
       ],
@@ -1504,7 +1532,9 @@ window.REVIEW_DATA = {
             "Files use the .php extension and must sit in a web server document root (htdocs, public_html) configured to parse PHP.",
             "Code lives inside <?php ... ?> tags. echo outputs text; print outputs text and returns 1, so it can be used inside expressions.",
             "Keywords (if, echo, function) are case-insensitive; variable names are case-sensitive.",
-            "Comments: // and # are single-line, /* ... */ is multi-line."
+            "Comments: // and # are single-line, /* ... */ is multi-line.",
+            "A PHP file can mix PHP with HTML: everything outside the <?php ?> tags is output as-is, which is why templates look like HTML with PHP islands.",
+            "Because the code runs on the server, the user can never read it through \"view source\" - only the HTML it produced."
           ]
         },
         {
@@ -1516,7 +1546,9 @@ window.REVIEW_DATA = {
             "\"15\" + 5 is 20 as an integer: numeric strings convert in arithmetic.",
             "isset($x) is false when $x is NULL or undefined. is_array($x) returns a boolean.",
             "Constants are immutable: const MAX_SIZE = 100; (define() also works). No $ prefix when you use them.",
-            "Single-quoted strings are literal; double-quoted strings interpolate variables and escape sequences. Concatenate with a dot: \"Score: \" . 100."
+            "Single-quoted strings are literal; double-quoted strings interpolate variables and escape sequences. Concatenate with a dot: \"Score: \" . 100.",
+            "Variable names are case-sensitive ($Name and $name are different variables), while function names are not.",
+            "isset() checks existence, not truthiness: an empty string still counts as set, but null does not."
           ]
         },
         {
@@ -1529,7 +1561,9 @@ window.REVIEW_DATA = {
             "<=> (spaceship) returns -1 if left is smaller, 0 if equal, 1 if larger.",
             "$a = true and false; assigns true, because = binds tighter than and. Use && in expressions.",
             "?? (null coalescing) returns the left side if it exists and is not NULL, otherwise the right side.",
-            "Assignment is right-associative; and/or have lower precedence than assignment."
+            "Assignment is right-associative; and/or have lower precedence than assignment.",
+            "Every operator has a precedence and associativity, like arithmetic: when in doubt, add parentheses - they cost nothing and prevent the classic traps.",
+            "Loose comparisons (==) can surprise: 0 == \"0\" is true and \"\" == false is true. Use === when the type matters."
           ]
         },
         {
@@ -1541,7 +1575,10 @@ window.REVIEW_DATA = {
             "Prefix a parameter with & to pass by reference: function increment(&$val) changes the caller's variable.",
             "Closures capture outer variables with use: function () use ($name) { ... }.",
             "Type declarations: int, float, string, bool, and return types. In non-strict mode, 4.8 becomes 4 for an int parameter. declare(strict_types=1); at the top of the file throws a TypeError instead of coercing.",
-            "Recursion: a function that calls itself needs a base case, e.g. countdown(4) = 4+3+2+1 = 10."
+            "Recursion: a function that calls itself needs a base case, e.g. countdown(4) = 4+3+2+1 = 10.",
+            "Local scope means variables created inside a function disappear when it returns; outer variables need an explicit parameter, the global keyword, or a use clause.",
+            "Type declarations apply to parameters and return values: function add(int $a, int $b): int { return $a + $b; }",
+            "explode(delimiter, string) splits a string into an array; implode(glue, array) joins an array back into a string."
           ]
         }
       ],
